@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E-commerce product page</title>
+
+<style>
+
+@font-face{
+  font-family:Kumbh;
+  src:url("KumbhSans-Regular.ttf");
+  font-weight:400;
+}
+
+@font-face{
+  font-family:Kumbh;
+  src:url("KumbhSans-Bold.ttf");
+  font-weight:700;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Kumbh, sans-serif;
+  background:#fff;
+  color:#1d2026;
+}
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+button{
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:min(1110px, calc(100% - 48px));
+  margin:auto;
+}
+
+/* NAV */
+
+nav{
+  border-bottom:1px solid #e4e9f2;
+}
+
+.nav{
+  height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:56px;
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+}
+
+.nav-links a{
+  color:#69707d;
+  font-size:15px;
+  position:relative;
+  padding:44px 0;
+}
+
+.nav-links a:hover{
+  color:#1d2026;
+}
+
+.nav-links a:hover::after{
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:4px;
+  background:#ff7d1a;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:46px;
+  position:relative;
+}
+
+.avatar{
+  width:50px;
+  border-radius:50%;
+  border:2px solid transparent;
+  cursor:pointer;
+}
+
+.avatar:hover{
+  border-color:#ff7d1a;
+}
+
+.cart-btn{
+  position:relative;
+}
+
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  background:#ff7d1a;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  padding:1px 7px;
+  border-radius:999px;
+  display:none;
+}
+
+/* CART */
+
+.cart{
+  position:absolute;
+  top:62px;
+  right:-70px;
+  width:360px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+  overflow:hidden;
+  z-index:999;
+  display:none;
+}
+
+.cart.active{
+  display:block;
+}
+
+.cart-top{
+  height:68px;
+  padding:24px;
+  border-bottom:1px solid #e4e9f2;
+  font-weight:700;
+  font-size:16px;
+}
+
+.cart-content{
+  min-height:188px;
+  padding:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.empty{
+  color:#69707d;
+  font-weight:700;
+}
+
+.cart-filled{
+  width:100%;
+}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+
+.cart-thumb{
+  width:50px;
+  border-radius:4px;
+}
+
+.cart-info{
+  flex:1;
+  color:#69707d;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.cart-info strong{
+  color:#1d2026;
+}
+
+.checkout{
+  width:100%;
+  height:56px;
+  border-radius:10px;
+  background:#ff7d1a;
+  color:#1d2026;
+  font-weight:700;
+  font-size:16px;
+}
+
+/* MAIN */
+
+main{
+  padding:90px 0;
+}
+
+.product{
+  display:grid;
+  grid-template-columns:445px 445px;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.main-image{
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.thumbs{
+  display:flex;
+  justify-content:space-between;
+  margin-top:32px;
+}
+
+.thumb{
+  width:88px;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+
+.thumb.active{
+  border-color:#ff7d1a;
+}
+
+.thumb.active img{
+  opacity:.35;
+}
+
+.company{
+  color:#69707d;
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+h1{
+  font-size:44px;
+  line-height:1.1;
+  margin-bottom:36px;
+}
+
+.desc{
+  color:#69707d;
+  line-height:1.7;
+  margin-bottom:32px;
+}
+
+.price-wrap{
+  margin-bottom:32px;
+}
+
+.price-top{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:10px;
+}
+
+.price{
+  font-size:28px;
+  font-weight:700;
+}
+
+.discount{
+  background:#1d2026;
+  color:#fff;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:16px;
+  font-weight:700;
+}
+
+.old-price{
+  color:#b6bcc8;
+  text-decoration:line-through;
+  font-weight:700;
+}
+
+.actions{
+  display:flex;
+  gap:16px;
+}
+
+.qty{
+  width:157px;
+  height:56px;
+  background:#f7f8fd;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  font-weight:700;
+}
+
+.add{
+  flex:1;
+  height:56px;
+  border-radius:10px;
+  background:#ff7e1b;
+  color:#1d2026;
+  font-weight:700;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  box-shadow:0 20px 35px rgba(255,125,26,.28);
+  transition:.2s;
+}
+
+.add:hover{
+  background:#ffab6a;
+}
+
+.add img{
+  filter:brightness(0);
+}
+
+/* LIGHTBOX */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.76);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.overlay.active{
+  display:flex;
+}
+
+.lightbox{
+  width:550px;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:-44px;
+  right:0;
+}
+
+.close img{
+  width:20px;
+  transition:.2s;
+}
+
+.close:hover img{
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(60%)
+    sepia(99%)
+    saturate(1663%)
+    hue-rotate(347deg)
+    brightness(101%)
+    contrast(101%);
+}
+
+.light-main{
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:40px;
+}
+
+.light-main img{
+  width:100%;
+}
+
+.arrow{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#fff;
+  position:absolute;
+  top:42%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.arrow img{
+  width:13px;
+}
+
+.arrow:hover img{
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(60%)
+    sepia(99%)
+    saturate(1663%)
+    hue-rotate(347deg)
+    brightness(101%)
+    contrast(101%);
+}
+
+.prev{
+  left:-28px;
+}
+
+.next{
+  right:-28px;
+}
+
+.overlay .thumbs{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+}
+
+.overlay .thumb{
+  width:88px;
+  border-radius:10px;
+  overflow:hidden;
+  border:2px solid transparent;
+  position:relative;
+}
+
+.overlay .thumb.active{
+  border-color:#ff7e1b;
+}
+
+.overlay .thumb.active::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,.72);
+}
+
+.overlay .thumb img{
+  width:100%;
+}
+
+/* MOBILE */
+
+.mobile-top,
+.mobile-prev,
+.mobile-next,
+.mobile-menu,
+.mobile-overlay{
+  display:none;
+}
+
+@media(max-width:768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  nav{
+    border:none;
+  }
+
+  .nav{
+    height:68px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .desktop-menu{
+    display:none;
+  }
+
+  .mobile-top{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .container{
+    width:100%;
+  }
+
+  .nav{
+    padding:0 24px;
+  }
+
+  .nav-left{
+    gap:16px;
+  }
+
+  .nav-right{
+    gap:22px;
+  }
+
+  .avatar{
+    width:24px;
+  }
+
+  .cart{
+    left:8px;
+    right:8px;
+    width:auto;
+    top:76px;
+  }
+
+  main{
+    padding:0 0 90px;
+  }
+
+  .product{
+    grid-template-columns:1fr;
+  }
+
+  .gallery{
+    position:relative;
+  }
+
+  .main-image{
+    border-radius:0;
+  }
+
+  .thumbs{
+    display:none;
+  }
+
+  .mobile-prev,
+  .mobile-next{
+    display:flex;
+    position:absolute;
+    top:42%;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#fff;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .mobile-prev{
+    left:16px;
+  }
+
+  .mobile-next{
+    right:16px;
+  }
+
+  .info{
+    padding:24px;
+  }
+
+  .company{
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-size:38px;
+    margin-bottom:22px;
+  }
+
+  .desc{
+    margin-bottom:28px;
+  }
+
+  .price-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+
+  .qty{
+    width:100%;
+  }
+
+  .add{
+    width:100%;
+  }
+
+  .overlay{
+    display:none !important;
+  }
+
+  .mobile-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:9999;
+    display:none;
+  }
+
+  .mobile-menu{
+    position:fixed;
+    top:0;
+    left:-260px;
+    width:250px;
+    height:100vh;
+    background:#fff;
+    z-index:10000;
+    padding:24px;
+    transition:.3s;
+  }
+
+  .mobile-menu.active{
+    left:0;
+  }
+
+  .mobile-overlay.active{
+    display:block;
+  }
+
+  .menu-close{
+    margin-bottom:54px;
+  }
+
+  .mobile-links{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+
+  .mobile-links a{
+    font-size:18px;
+    font-weight:700;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="mobile-overlay"></div>
+
+<div class="mobile-menu">
+  <button class="menu-close">
+    <img src="icon-close.svg">
+  </button>
+
+  <div class="mobile-links">
+    <a href="#">Collections</a>
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</div>
+
+<nav>
+  <div class="container nav">
+
+    <div class="nav-left">
+
+      <div class="mobile-top">
+        <button id="openMenu">
+          <img src="icon-menu.svg">
+        </button>
+      </div>
+
+      <img src="logo.svg">
+
+      <div class="nav-links">
+        <a href="#">Collections</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <div class="nav-right">
+
+      <button class="cart-btn">
+        <img src="icon-cart.svg">
+        <span class="cart-count">0</span>
+      </button>
+
+      <img class="avatar" src="image-avatar.png">
+
+      <div class="cart">
+
+        <div class="cart-top">Cart</div>
+
+        <div class="cart-content">
+          <p class="empty">Your cart is empty.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+<main>
+
+<div class="container">
+
+<div class="product">
+
+<div class="gallery">
+
+<button class="mobile-prev">
+  <img src="icon-previous.svg">
+</button>
+
+<button class="mobile-next">
+  <img src="icon-next.svg">
+</button>
+
+<div class="main-image">
+  <img id="mainImage" src="image-product-1.jpg">
+</div>
+
+<div class="thumbs">
+
+<div class="thumb active" data-id="1">
+  <img src="image-product-1-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="2">
+  <img src="image-product-2-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="3">
+  <img src="image-product-3-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="4">
+  <img src="image-product-4-thumbnail.jpg">
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<p class="company">SNEAKER COMPANY</p>
+
+<h1>
+Fall Limited Edition Sneakers
+</h1>
+
+<p class="desc">
+These low-profile sneakers are your perfect casual wear companion.
+Featuring a durable rubber outer sole, they’ll withstand everything
+the weather can offer.
+</p>
+
+<div class="price-wrap">
+
+<div>
+<div class="price-top">
+  <div class="price">$125.00</div>
+  <div class="discount">50%</div>
+</div>
+
+<div class="old-price">$250.00</div>
+</div>
+
+</div>
+
+<div class="actions">
+
+<div class="qty">
+
+<button id="minus">
+  <img src="icon-minus.svg">
+</button>
+
+<span id="quantity">0</span>
+
+<button id="plus">
+  <img src="icon-plus.svg">
+</button>
+
+</div>
+
+<button class="add">
+  <img src="icon-cart.svg">
+  Add to cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<div class="overlay">
+
+<div class="lightbox">
+
+<button class="close">
+  <img src="icon-close.svg">
+</button>
+
+<button class="arrow prev">
+  <img src="icon-previous.svg">
+</button>
+
+<button class="arrow next">
+  <img src="icon-next.svg">
+</button>
+
+<div class="light-main">
+  <img id="lightImage" src="image-product-1.jpg">
+</div>
+
+<div class="thumbs">
+
+<div class="thumb active" data-id="1">
+  <img src="image-product-1-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="2">
+  <img src="image-product-2-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="3">
+  <img src="image-product-3-thumbnail.jpg">
+</div>
+
+<div class="thumb" data-id="4">
+  <img src="image-product-4-thumbnail.jpg">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let current = 1;
+let qty = 0;
+
+const mainImage = document.getElementById("mainImage");
+const lightImage = document.getElementById("lightImage");
+
+function updateImages(){
+
+  mainImage.src = `image-product-${current}.jpg`;
+  lightImage.src = `image-product-${current}.jpg`;
+
+  document.querySelectorAll(".thumb").forEach(t=>{
+    t.classList.remove("active");
+  });
+
+  document.querySelectorAll(`[data-id="${current}"]`).forEach(t=>{
+    t.classList.add("active");
+  });
+
+}
+
+document.querySelectorAll(".thumb").forEach(thumb=>{
+
+  thumb.addEventListener("click", ()=>{
+
+    current = thumb.dataset.id;
+
+    updateImages();
+
+  });
+
+});
+
+document.querySelector(".main-image").addEventListener("click", ()=>{
+
+  if(window.innerWidth > 768){
+    document.querySelector(".overlay").classList.add("active");
+  }
+
+});
+
+document.querySelector(".close").addEventListener("click", ()=>{
+
+  document.querySelector(".overlay").classList.remove("active");
+
+});
+
+document.querySelector(".next").addEventListener("click", ()=>{
+
+  current++;
+
+  if(current > 4){
+    current = 1;
+  }
+
+  updateImages();
+
+});
+
+document.querySelector(".prev").addEventListener("click", ()=>{
+
+  current--;
+
+  if(current < 1){
+    current = 4;
+  }
+
+  updateImages();
+
+});
+
+document.querySelector(".mobile-next").addEventListener("click", ()=>{
+
+  current++;
+
+  if(current > 4){
+    current = 1;
+  }
+
+  updateImages();
+
+});
+
+document.querySelector(".mobile-prev").addEventListener("click", ()=>{
+
+  current--;
+
+  if(current < 1){
+    current = 4;
+  }
+
+  updateImages();
+
+});
+
+const quantity = document.getElementById("quantity");
+
+document.getElementById("plus").addEventListener("click", ()=>{
+
+  qty++;
+  quantity.textContent = qty;
+
+});
+
+document.getElementById("minus").addEventListener("click", ()=>{
+
+  if(qty > 0){
+    qty--;
+    quantity.textContent = qty;
+  }
+
+});
+
+const cart = document.querySelector(".cart");
+const cartBtn = document.querySelector(".cart-btn");
+const cartContent = document.querySelector(".cart-content");
+const cartCount = document.querySelector(".cart-count");
+
+cartBtn.addEventListener("click", ()=>{
+
+  cart.classList.toggle("active");
+
+});
+
+document.querySelector(".add").addEventListener("click", ()=>{
+
+  if(qty === 0) return;
+
+  cartCount.style.display = "block";
+  cartCount.textContent = qty;
+
+  cartContent.innerHTML = `
+  
+  <div class="cart-filled">
+
+    <div class="cart-item">
+
+      <img class="cart-thumb"
+      src="image-product-1-thumbnail.jpg">
+
+      <div class="cart-info">
+        Fall Limited Edition Sneakers
+        <br>
+        $125.00 x ${qty} <strong>$${(125 * qty).toFixed(2)}</strong>
+      </div>
+
+      <button class="delete">
+        <img src="icon-delete.svg">
+      </button>
+
+    </div>
+
+    <button class="checkout">
+      Checkout
+    </button>
+
+  </div>
+  
+  `;
+
+  document.querySelector(".delete").addEventListener("click", ()=>{
+
+    cartContent.innerHTML = `
+      <p class="empty">Your cart is empty.</p>
+    `;
+
+    cartCount.style.display = "none";
+
+  });
+
+});
+
+/* MOBILE MENU */
+
+const menu = document.querySelector(".mobile-menu");
+const menuOverlay = document.querySelector(".mobile-overlay");
+
+document.getElementById("openMenu").addEventListener("click", ()=>{
+
+  menu.classList.add("active");
+  menuOverlay.classList.add("active");
+
+});
+
+document.querySelector(".menu-close").addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+function closeMenu(){
+
+  menu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+
+}
+
+</script>
+
+</body>
+</html>
